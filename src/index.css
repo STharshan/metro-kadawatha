@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+* { box-sizing: border-box; }
+
+html, body, #root { min-height: 100%; margin: 0; }
+
+.bottom-row { grid-template-columns: 62fr 66fr 34fr 76fr 70fr 60fr; }
+
+.blink-bg {
+  display: inline-block;
+  padding: 0.08em 0.18em;
+  border-radius: 0.08em;
+  animation: display-bg-blink 1.4s ease-in-out infinite;
+}
+
+.arrow-flow {
+  animation: arrow-shift 1s ease-in-out infinite;
+}
+
+@keyframes display-bg-blink {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: #31551b; }
+}
+
+@keyframes arrow-shift {
+  0%, 100% { transform: translateX(-0.35cqw); opacity: 0.65; }
+  50% { transform: translateX(0.65cqw); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .terminal-page { padding: 10px !important; }
+  .bottom-row { grid-template-columns: 0.55fr 1fr 0.45fr 1fr 0.4fr 0.8fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink-bg, .arrow-flow { animation: none; }
+}
