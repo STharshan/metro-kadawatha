@@ -181,7 +181,7 @@ export default function TerminalDisplay({
               <Label>Time</Label>
               <p
                 className="mt-[1.2cqw] font-bold"
-              style={{ ...fs(3.1), color: GOLD }}
+              style={{ ...fs(3.2), color: GOLD }}
               >
                 {clock}
               </p>
