@@ -3,8 +3,18 @@
 * { box-sizing: border-box; }
 
 html, body, #root { min-height: 100%; margin: 0; }
+body { min-height: 100vh; }
+
+.terminal-page { min-height: 100vh; }
+.terminal-display { flex: 0 1 auto; }
 
 .bottom-row { grid-template-columns: 62fr 66fr 34fr 76fr 70fr 60fr; }
+.realtime-cell {
+  min-width: 0;
+  padding-inline: clamp(0.35cqw, 1.15cqw, 1.8cqw);
+}
+.realtime-cell > p:last-child { margin-top: clamp(0.45cqw, 1.2cqw, 1.8cqw); }
+.realtime-arrow { padding-inline: clamp(0.15cqw, 0.55cqw, 0.9cqw); }
 
 .blink-bg {
   display: inline-block;
@@ -30,6 +40,19 @@ html, body, #root { min-height: 100%; margin: 0; }
 @media (max-width: 600px) {
   .terminal-page { padding: 10px !important; }
   .bottom-row { grid-template-columns: 0.55fr 1fr 0.45fr 1fr 0.4fr 0.8fr; }
+  .realtime-cell { padding-inline: 0.65cqw; }
+}
+
+/* On a 1068x768 TV, keep the wide information board fully legible while
+   using the available height instead of leaving most of the screen empty. */
+@media (min-width: 601px) and (max-aspect-ratio: 2/1) {
+  .terminal-page { padding: 3vh 3vw !important; }
+  .terminal-display {
+    width: min(100%, calc((100vh - 6vh) * 368 / 121));
+    max-width: none;
+  }
+  .bottom-row { grid-template-columns: 0.72fr 1fr 0.42fr 1fr 0.3fr 0.86fr; }
+  .realtime-cell { padding-inline: clamp(0.65cqw, 1.1cqw, 1.5cqw); }
 }
 
 @media (prefers-reduced-motion: reduce) {

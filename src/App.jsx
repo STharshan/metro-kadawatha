@@ -175,19 +175,13 @@ export default function TerminalDisplay({
               </p>
             </div>
 
-            {/* Dash */}
-            <div>
-              <span className="block font-extrabold leading-none text-[#eea508]" style={fs(5.5)}>
-                –
-              </span>
-            </div>
               
             {/* Clock */}
-            <div className="p-10">
+            <div className="p-0">
               <Label>Time</Label>
               <p
-                className="mt-[1.2cqw] font-bold leading-none tabular-nums whitespace-nowrap"
-              style={{ ...fs(2.7), color: GOLD }}
+                className="mt-[1.2cqw] font-bold"
+              style={{ ...fs(3.1), color: GOLD }}
               >
                 {clock}
               </p>
