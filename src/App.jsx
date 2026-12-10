@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 /* ---------- Colors sampled from your reference image ---------- */
-const LIME = "#dce415"; // bay block, lines, clock
-const GREEN = "#50d92f"; // small labels, icon, chevrons
+const BLUE = "#04254e"; // display panels and highlights
+const GOLD = "#eea508"; // header stripe, labels, icon, chevrons
 
 /* ---------- Timetable (24h) ---------- */
 const TIMETABLE = [
@@ -38,7 +38,7 @@ const pad = (n) => String(n).padStart(2, "0");
 const fs = (v) => ({ fontSize: `${v}cqw` });
 
 const Label = ({ children }) => (
-  <p className="font-bold uppercase leading-none" style={{ ...fs(2), color: GREEN, letterSpacing: "0.08em" }}>
+  <p className="font-bold uppercase leading-none" style={{ ...fs(2), color: GOLD, letterSpacing: "0.08em" }}>
     {children}
   </p>
 );
@@ -50,7 +50,7 @@ const TopValue = ({ children }) => (
 );
 
 const Icon = () => (
-  <svg viewBox="0 0 48 48" fill="none" stroke={GREEN} strokeWidth="3.5" style={{ width: "11cqw", height: "11cqw" }}>
+  <svg viewBox="0 0 48 48" fill="none" stroke={GOLD} strokeWidth="3.5" style={{ width: "11cqw", height: "11cqw" }}>
     <rect x="4" y="7" width="31" height="31" rx="4" />
     <path d="M4 17h31M13 3v7M26 3v7" strokeLinecap="round" />
     <path d="M11 25h4M19 25h4M11 31h4" strokeLinecap="round" />
@@ -59,8 +59,9 @@ const Icon = () => (
   </svg>
 );
 
+
 const Chevrons = () => (
-  <svg className="arrow-flow" viewBox="0 0 32 32" fill="none" stroke={GREEN} strokeWidth="3.5" style={{ width: "6cqw", height: "6cqw" }}>
+  <svg className="arrow-flow" viewBox="0 0 32 32" fill="none" stroke={GOLD} strokeWidth="3.5" style={{ width: "6cqw", height: "6cqw" }}>
     <path d="M5 6l10 10-10 10M17 6l10 10-10 10" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -92,32 +93,33 @@ export default function TerminalDisplay({
   const next = upcoming[1];
   const clock = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-  return (
+   return (
       <div className="terminal-page flex min-h-screen w-full items-center justify-center bg-neutral-900 p-2 sm:p-6">
       {/* Display: fixed 368:121 ratio like your image, scales with width */}
       <div
-        className="w-full max-w-[1400px] select-none overflow-hidden bg-black text-white"
+        className="w-full max-w-[1400px] select-none overflow-hidden text-white"
         style={{ containerType: "inline-size", aspectRatio: "368 / 121" }}
       >
         <div className="flex h-full flex-col">
           {/* ===== Top row ===== */}
-          <div className="flex" style={{ height: "41.3%", borderBottom: `0.5cqw solid ${LIME}` }}>
+          <div className="flex" style={{ height: "41.3%", borderBottom: `0.5cqw solid ${GOLD}` }}>
             {/* Bay block */}
             <div
-              className="flex flex-col items-center justify-center text-black"
+              className="flex items-center justify-center"
               style={{
-                width: "18.5%",
-                background: LIME,
+                width: "25.5%",
+                height: "100%",
+                background: GOLD,
                 clipPath: "polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%)",
-                paddingRight: "4cqw",
+                padding: "1cqw 2cqw 1cqw 1cqw",
               }}
             >
-              <span className="font-extrabold leading-none" style={{ ...fs(3), letterSpacing: "0.05em" }}>
-                BAY
-              </span>
-              <span className="font-bold leading-[0.9]" style={fs(10.5)}>
-                {bay}
-              </span>
+              <img
+                src="/lanka-metro-logo.png"
+                alt="Lanka Metro"
+                className="h-full w-full object-contain"
+                style={{ transform: "scale(1.18)" }}
+              />
             </div>
 
             {/* Route | Destination | Bus no */}
@@ -127,13 +129,18 @@ export default function TerminalDisplay({
                 ["Destination", destination],
                 ["Bus No", current ? current.bus.replace(" ", "-") : "—"],
               ].map(([label, value], i) => (
-                <div key={label} className="relative flex flex-col justify-center" style={{ paddingLeft: "4.3cqw" }}>
+                <div key={label} className="relative flex flex-col justify-center" style={{ paddingLeft: "2.3cqw" , paddingRight: "2.3cqw" }}>
                   {i > 0 && (
                     <span className="absolute left-0 w-px bg-white/70" style={{ top: "22%", height: "56%" }} />
                   )}
                   <Label>{label}</Label>
                   <TopValue>
-                    <span className={label === "Bus No" ? "blink-bg" : undefined}>{value}</span>
+                    <span
+                      className={label === "Bus No" ? "blink-bg" : undefined}
+                      style={label === "Destination" ? { fontSize: "1.35em" } : undefined}
+                    >
+                      {value}
+                    </span>
                   </TopValue>
                 </div>
               ))}
@@ -150,7 +157,7 @@ export default function TerminalDisplay({
             {/* Departure */}
             <div className="p-10">
               <Label>Departure</Label>
-              <p className="mt-[1.2cqw] font-extrabold leading-none text-white" style={fs(7.5)}>
+              <p className="mt-[1.2cqw] font-extrabold leading-none text-[#eea508]" style={fs(7.5)}>
                 {current ? current.start : "--:--"}
               </p>
             </div>
@@ -163,14 +170,14 @@ export default function TerminalDisplay({
             {/* Next bus */}
             <div className="p-10">
               <Label>Next Bus</Label>
-              <p className="mt-[1.2cqw] font-extrabold leading-none text-white" style={fs(9.5)}>
+              <p className="mt-[1.2cqw] font-extrabold leading-none text-[#eea508]" style={fs(9.5)}>
                 <span className="blink-bg">{next ? next.start : "--:--"}</span>
               </p>
             </div>
 
             {/* Dash */}
             <div>
-              <span className="block font-extrabold leading-none text-white" style={fs(5.5)}>
+              <span className="block font-extrabold leading-none text-[#eea508]" style={fs(5.5)}>
                 –
               </span>
             </div>
@@ -180,7 +187,7 @@ export default function TerminalDisplay({
               <Label>Time</Label>
               <p
                 className="mt-[1.2cqw] font-bold leading-none tabular-nums whitespace-nowrap"
-                style={{ ...fs(2.7), color: LIME }}
+              style={{ ...fs(2.7), color: GOLD }}
               >
                 {clock}
               </p>
